@@ -1,0 +1,9 @@
+{
+  "name": "core",
+  "displayName": "Core",
+  "version": "1.0.0",
+  "description": "General instructions, principles, and review/commit subagents migrated from Claude Code.",
+  "author": {
+    "name": "Artem Ivanov"
+  }
+}
