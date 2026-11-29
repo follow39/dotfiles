@@ -45,11 +45,11 @@
   },
   "voice": {
     "enabled": true,
-    "mode": "hold"
+    "mode": "tap"
   },
-  "theme": "dark",
   "autoMemoryEnabled": false,
-  "voiceEnabled": true,
+  "theme": "dark",
+  "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "inputNeededNotifEnabled": true
+  "voiceEnabled": true
 }
