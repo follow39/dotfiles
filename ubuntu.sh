@@ -3,7 +3,6 @@ set -euo pipefail
 
 sudo apt-get install --yes \
     emacs \
-    fish \
     fonts-iosevka \
     fzf \
     git \

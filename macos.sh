@@ -13,7 +13,6 @@ export HOMEBREW_EMACS_PLUS_BUILD_CONFIG="$PWD/.config/emacs-plus/build.yml"
 brew install \
     emacs-plus@31 \
     enchant \
-    fish \
     fzf \
     git \
     ripgrep \
