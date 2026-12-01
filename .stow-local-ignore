@@ -1,4 +1,5 @@
 \.git
+\.emacs\.cache
 LICENSE
 .DS_Store
 init\.sh

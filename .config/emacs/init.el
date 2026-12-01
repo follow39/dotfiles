@@ -60,7 +60,18 @@
     :tag "Light theme"
     :type 'symbol
     :group 'local-config)
-  (provide 'local-config))
+  (defvar local-config-cache-dir
+    (let* ((git-root (unless (daemonp)
+                       (locate-dominating-file default-directory ".git")))
+           (base (if (and git-root (file-writable-p git-root))
+                     git-root
+                   "~")))
+      (expand-file-name ".emacs.cache/" base))
+    "Directory for session cache and state files.")
+  (provide 'local-config)
+  :config
+  (unless (file-exists-p local-config-cache-dir)
+    (make-directory local-config-cache-dir t)))
 
 
 ;;; Core packages
@@ -97,10 +108,10 @@
 (use-package files
   :preface
   (defvar backup-dir
-    (expand-file-name ".cache/backups" user-emacs-directory)
+    (expand-file-name "backups" local-config-cache-dir)
     "Directory to store backups.")
   (defvar auto-save-dir
-    (expand-file-name ".cache/auto-save/" user-emacs-directory)
+    (expand-file-name "auto-save/" local-config-cache-dir)
     "Directory to store auto-save files.")
   :custom
   (backup-by-copying t)
@@ -109,6 +120,8 @@
    `(("." . ,backup-dir)))
   (auto-save-file-name-transforms
    `((".*" ,auto-save-dir t)))
+  (auto-save-list-file-prefix
+   (expand-file-name "auto-save-list/.saves-" local-config-cache-dir))
   (auto-save-no-message t)
   (auto-save-interval 100)
   (require-final-newline t)
@@ -160,6 +173,7 @@
 
 (use-package savehist
   :custom
+  (savehist-file (expand-file-name "history" local-config-cache-dir))
   (savehist-autosave-interval 30)
   :config
   (savehist-mode))
@@ -169,6 +183,8 @@
   (delete-selection-mode))
 
 (use-package saveplace
+  :custom
+  (save-place-file (expand-file-name "places" local-config-cache-dir))
   :config
   (save-place-mode)
   ;; Save also when Emacs stops without running `kill-emacs-hook'.
@@ -202,6 +218,7 @@
 (use-package recentf
   :hook (after-init . recentf-mode)
   :custom
+  (recentf-save-file (expand-file-name "recentf" local-config-cache-dir))
   (recentf-max-menu-items 127)
   (recentf-max-saved-items 127)
   :config
@@ -412,6 +429,12 @@
 
 
 ;;; Git
+
+(use-package transient
+  :defer t
+  :custom
+  (transient-history-file
+   (expand-file-name "transient/history.el" local-config-cache-dir)))
 
 (use-package magit
   :ensure t
