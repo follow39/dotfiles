@@ -270,6 +270,7 @@
 
 (use-package corfu-terminal
   :ensure t
+  :if (< emacs-major-version 31)
   :unless (display-graphic-p)
   :after corfu
   :config
