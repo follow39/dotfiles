@@ -529,7 +529,7 @@
                ("C-c e q" . eglot-shutdown))
          ;; dired
          (:map dired-mode-map
-               ("<backspace>" . dired-up-directory)
+               ("DEL" . dired-up-directory)
                ("~" . dired-home-directory)))
   :config
   (provide 'bindings))
