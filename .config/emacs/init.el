@@ -268,14 +268,6 @@
   :config
   (global-corfu-mode))
 
-(use-package corfu-terminal
-  :ensure t
-  :if (< emacs-major-version 31)
-  :unless (display-graphic-p)
-  :after corfu
-  :config
-  (corfu-terminal-mode 1))
-
 (use-package cape
   :ensure t
   :config
