@@ -19,9 +19,11 @@ source <(fzf --zsh)
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 
-export EDITOR='emacsclient -t -a ""'
+export EDITOR='emacs -nw'
+export VISUAL="$EDITOR"
 alias ec='emacsclient -c -n -a ""'
 alias et='emacsclient -t -a ""'
+alias ets='emacs -nw'
 
 if [[ -f ~/.zshrc.local ]]; then
   source ~/.zshrc.local
